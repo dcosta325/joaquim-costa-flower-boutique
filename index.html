@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joaquim Costa Flower Boutique · Atelier floral no Porto</title>
+<meta name="description" content="Atelier floral na Rua da Alegria, no Porto. Ramos e arranjos, decoração de casas, mesas e eventos. Encomende por WhatsApp: 910 270 924.">
+<meta name="theme-color" content="#0f1512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joaquim Costa Flower Boutique">
+<meta property="og:description" content="Flores com classe, no coração do Porto. Encomende por WhatsApp.">
+<!-- Pré-visualização para o proprietário: tirar o noindex quando o site for aprovado -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:image" content="https://dcosta325.github.io/joaquim-costa-flower-boutique/assets/og.jpg">
+<meta property="og:url" content="https://dcosta325.github.io/joaquim-costa-flower-boutique/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1512'/%3E%3Cpath d='M38 14c-2 10-4 24-12 32-5 5-12 3-12-3 0-5 6-8 14-8h26' fill='none' stroke='%23efe9df' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Marcellus&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#0f1512;
+  --panel:#17201b;
+  --panel-2:#1c2721;
+  --accent:#4a8fd0;
+  --accent-hover:#6aa6de;
+  --accent-muted:rgba(74,143,208,.22);
+  --rose:#b8323f;
+  --text-secondary:#aeb3a8;
+  --text-primary:#efe9df;
+  --line:rgba(239,233,223,.14);
+  --line-strong:rgba(239,233,223,.42);
+  --ease-out:cubic-bezier(.22,.8,.24,1);
+  --ease-soft:cubic-bezier(.45,.05,.25,1);
+  --display:"Marcellus",Georgia,serif;
+  --body:"Montserrat",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+  --wrap:min(1180px,100% - 48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text-primary);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--text-primary);color:var(--canvas);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .3s var(--ease-out)}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.label{font:400 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Fundo: uma camada fixa, um só ambiente */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient::before{content:"";position:absolute;width:120vmax;height:120vmax;left:-30vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(74,143,208,.07),transparent 70%);animation:drift 80s var(--ease-soft) -20s infinite alternate}
+.ambient::after{content:"";position:absolute;width:110vmax;height:110vmax;right:-40vmax;bottom:-50vmax;background:radial-gradient(closest-side,rgba(184,50,63,.06),transparent 70%);animation:drift 96s var(--ease-soft) -40s infinite alternate-reverse}
+@keyframes drift{to{transform:translate(12vmax,8vmax)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 15.5px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),color .35s var(--ease-out),transform .35s var(--ease-out)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--accent);color:#0b1220}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text-primary)}
+.btn-ghost:hover{border-color:var(--text-primary);background:rgba(239,233,223,.06)}
+
+/* Navegação */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.nav.solid{background:rgba(15,21,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand img{width:178px;height:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:14.5px;color:var(--text-secondary);transition:color .3s var(--ease-out)}
+.nav ul a:hover{color:var(--text-primary)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+
+/* Topo (imagem fixa, sem animação) */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2;background:url("assets/hero.jpg") 62% 50%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,21,18,.9) 0%,rgba(15,21,18,.72) 34%,rgba(15,21,18,.12) 62%,rgba(15,21,18,0) 100%),linear-gradient(0deg,var(--canvas) 0%,rgba(15,21,18,0) 26%)}
+.hero-copy{padding-top:90px;max-width:620px}
+.hero h1{font-size:clamp(42px,5.6vw,76px);max-width:13ch;text-shadow:0 2px 24px rgba(5,8,6,.5)}
+.hero .lede{margin-top:22px;font-size:clamp(17px,1.5vw,19.5px);color:#d9d6cc;max-width:38ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.rating{display:inline-flex;align-items:baseline;gap:10px;margin-top:34px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(15,21,18,.55);backdrop-filter:blur(8px);font-size:14.5px;color:var(--text-secondary)}
+.rating strong{font:400 22px/1 var(--display);color:var(--text-primary)}
+.stars{color:#e8c46a;letter-spacing:2px;font-size:13px}
+
+/* O traço do Joaquim: elemento assinatura */
+.stroke{display:block;width:210px;height:26px;margin-top:16px;overflow:visible}
+.stroke path{fill:none;stroke:var(--text-primary);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease-soft) .15s;opacity:.85}
+.in .stroke path,.stroke.in path{stroke-dashoffset:0}
+.stroke .dot{fill:var(--rose);stroke:none;opacity:0;transition:opacity .6s var(--ease-out) 1.4s}
+.in .stroke .dot,.stroke.in .dot{opacity:1}
+
+/* Secções */
+section{position:relative}
+.section{padding:clamp(90px,12vw,150px) 0}
+.head h2{font-size:clamp(32px,3.8vw,52px)}
+.head .label{display:block;margin-bottom:18px}
+.head p.intro{margin-top:22px;color:var(--text-secondary);max-width:52ch}
+
+/* Entradas */
+.reveal .r{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in .r{opacity:1;transform:none}
+.reveal.in .r:nth-child(2){transition-delay:.1s}
+.reveal.in .r:nth-child(3){transition-delay:.2s}
+.reveal.in .r:nth-child(4){transition-delay:.3s}
+.reveal.done .r,.reveal.done .r:nth-child(2),.reveal.done .r:nth-child(3),.reveal.done .r:nth-child(4){transition-delay:0s}
+
+/* Serviços: cartões altos */
+.services .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.card{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.card figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease-out)}
+.card:hover img{transform:scale(1.06)}
+.card .body{padding:26px 26px 30px}
+.card h3{font-size:26px}
+.card p{margin-top:10px;color:var(--text-secondary);font-size:15.5px}
+.card .num{position:absolute;top:18px;left:18px;font:400 12px/1 var(--mono);letter-spacing:.14em;color:var(--text-primary);background:rgba(15,21,18,.6);backdrop-filter:blur(6px);padding:8px 10px;border-radius:999px}
+
+/* Momento interativo: monte o seu pedido */
+.builder{padding-top:clamp(60px,8vw,100px);background:linear-gradient(180deg,rgba(23,32,27,0),rgba(23,32,27,.7) 18%,rgba(23,32,27,.7) 82%,rgba(23,32,27,0))}
+.builder .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center;margin-top:56px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font:400 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:14px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:999px;font-size:15px;cursor:pointer;transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),color .35s var(--ease-out)}
+.chip span:hover{border-color:var(--text-primary)}
+.chip input:checked+span{background:var(--text-primary);border-color:var(--text-primary);color:var(--canvas)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.field{display:grid;gap:8px;max-width:340px}
+.field input{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(15,21,18,.6);color:var(--text-primary);font:400 16px var(--body);color-scheme:dark}
+.preview{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;position:relative}
+.bouquet{display:block;width:150px;height:150px;margin:0 auto 18px}
+.bouquet .bloom circle{fill:var(--panel-2);stroke:var(--line-strong);stroke-width:1.2;transition:fill .8s var(--ease-out),stroke .8s var(--ease-out)}
+.bouquet .bloom path{fill:none;stroke:var(--line-strong);stroke-width:1.3;stroke-linecap:round;transition:stroke .8s var(--ease-out)}
+.bouquet .bloom.on circle{fill:var(--rose);stroke:#e7a0a7}
+.bouquet .bloom.on path{stroke:#f2c3c8}
+.bouquet .bloom.on.green circle{fill:#7da35a;stroke:#b7d394}
+.bouquet .bloom.on.green path{stroke:#dcebc8}
+.bouquet .leaf{fill:rgba(125,163,90,.25);stroke:rgba(125,163,90,.7);stroke-width:1.1}
+.bouquet .stem{fill:none;stroke:rgba(125,163,90,.8);stroke-width:1.6;stroke-linecap:round}
+.bouquet .ribbon{fill:none;stroke:var(--line-strong);stroke-width:1.6;stroke-linecap:round;transition:stroke .8s var(--ease-out)}
+.bouquet.full .ribbon{stroke:var(--rose)}
+.preview .msg{font-size:15.5px;color:var(--text-secondary);min-height:5.4em;border-left:2px solid var(--line);padding-left:16px;white-space:pre-line}
+.preview .msg strong{color:var(--text-primary);font-weight:500}
+.preview .btn{width:100%;margin-top:24px}
+.preview small{display:block;margin-top:12px;color:var(--text-secondary);font-size:13px;text-align:center}
+
+/* Como funciona */
+.steps ol{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.steps li{padding:34px 34px 10px 0;position:relative}
+.steps li+li{padding-left:34px;border-left:1px solid var(--line)}
+.steps .n{font:400 64px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--line-strong)}
+.steps h3{font-size:24px;margin-top:18px}
+.steps p{margin-top:10px;color:var(--text-secondary);font-size:15.5px;max-width:30ch}
+
+/* Trabalhos: galeria assimétrica */
+.works .layout{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,80px);align-items:start}
+.works .head{position:sticky;top:120px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;background:var(--panel)}
+.gallery figure:nth-child(1){grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{padding:12px 16px;font:400 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)}
+.works .btn{margin-top:30px}
+
+/* Avaliações */
+.quote{text-align:center}
+.quote .big{font:400 clamp(26px,3.2vw,42px)/1.3 var(--display);max-width:26ch;margin:26px auto 0}
+.quote .who{margin-top:26px;color:var(--text-secondary);font-size:15px}
+.quote .score{display:inline-flex;align-items:baseline;gap:12px;margin-top:40px;padding:14px 22px;border:1px solid var(--line);border-radius:14px}
+.quote .score strong{font:400 34px/1 var(--display)}
+.quote .stroke{margin:18px auto 0}
+
+/* Perguntas */
+.faq .layout{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,80px)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:400 21px/1.3 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:28px;height:28px;border:1px solid var(--line-strong);border-radius:50%;position:relative;transition:transform .5s var(--ease-out),border-color .3s var(--ease-out)}
+summary .plus::before,summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--text-primary);transform:translate(-50%,-50%)}
+summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary .plus{transform:rotate(45deg);border-color:var(--text-primary)}
+details p{padding:0 0 26px;color:var(--text-secondary);max-width:58ch}
+
+/* Visite */
+.visit .layout{display:grid;grid-template-columns:7fr 5fr;gap:22px;margin-top:56px}
+.visit .photo{border-radius:20px;overflow:hidden;min-height:420px;position:relative}
+.visit .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visit .info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:26px}
+.visit dl{margin:0;display:grid;gap:22px}
+.visit dt{font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px}
+.visit dd{margin:0;font-size:16px}
+.visit dd a{text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color .3s var(--ease-out)}
+.visit dd a:hover{border-color:var(--text-primary)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
+.hours span:nth-child(odd){color:var(--text-secondary)}
+.visit .btn{width:100%}
+
+/* Rodapé */
+footer{padding:70px 0 50px;border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:30px}
+footer img{width:200px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer nav a{text-decoration:none;color:var(--text-secondary);font-size:14.5px;transition:color .3s var(--ease-out)}
+footer nav a:hover{color:var(--text-primary)}
+footer small{display:block;width:100%;color:var(--text-secondary);font-size:13px;margin-top:10px}
+
+/* Botão WhatsApp flutuante (aparece depois do topo) */
+.float{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#0b1220;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),background-color .3s var(--ease-out)}
+.float.show{opacity:1;transform:none;pointer-events:auto}
+.float:hover{background:var(--accent-hover)}
+.float svg{width:28px;height:28px}
+
+/* Ecrãs mais pequenos */
+@media (max-width:980px){
+  .nav ul{display:none}
+  .services .grid{grid-template-columns:1fr;max-width:520px}
+  .builder .layout,.works .layout,.faq .layout,.visit .layout{grid-template-columns:1fr}
+  .works .head{position:static}
+  .steps ol{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:28px 0 6px;border-left:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .brand img{width:146px}
+  .nav .btn span{display:none}
+  .nav .btn{width:44px;padding:0}
+  .hero{align-items:flex-end;min-height:auto;padding:0}
+  .hero-img{position:relative;inset:auto;height:62svh;background-image:url("assets/hero-mobile.jpg");background-position:50% 40%}
+  .hero::before{background:linear-gradient(0deg,var(--canvas) 0%,var(--canvas) 38%,rgba(15,21,18,0) 62%)}
+  .hero{flex-direction:column;align-items:stretch}
+  .hero-copy{padding:0 0 60px;margin-top:-90px}
+  .hero .actions .btn{flex:1 1 100%}
+  .gallery{grid-template-columns:1fr}
+  .gallery figure:nth-child(1){grid-row:auto}
+  .visit .photo{min-height:300px}
+  .visit .info{padding:26px}
+  .float{display:none}
+  .hero .label{color:#d9d6cc;text-shadow:0 1px 8px rgba(5,8,6,.9)}
+}
+@media (pointer:coarse){.btn{min-height:48px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .reveal .r{opacity:1;transform:none}
+  .stroke path{stroke-dashoffset:0}
+  .stroke .dot{opacity:1}
+}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Joaquim Costa Flower Boutique, voltar ao início"><img src="assets/logo.png" alt="Joaquim Costa Flower Boutique" width="1350" height="390"></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">O que fazemos</a></li>
+        <li><a href="#pedido">Encomendar</a></li>
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#visite">Visite-nos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary js-wa" href="https://wa.me/351910270924" target="_blank" rel="noopener" aria-label="Encomendar por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+      <span>Encomendar</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="topo" aria-labelledby="hero-title">
+  <div class="hero-img" role="img" aria-label="Arranjo de rosas vermelhas e cravinas verdes numa mesa de pedra, com pétalas soltas na luz da janela"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="label">Atelier floral · Porto</p>
+      <h1 id="hero-title" style="margin-top:18px">Flores com classe, no coração do Porto.</h1>
+      <p class="lede">Atelier floral de Joaquim Costa, na Rua da Alegria.</p>
+      <div class="actions">
+        <a class="btn btn-primary js-wa" href="https://wa.me/351910270924" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+          Encomendar por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos</a>
+      </div>
+      <p class="rating"><strong>4,5</strong><span class="stars" aria-hidden="true">★★★★★</span><span>57 avaliações no Google</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="servicos" aria-labelledby="servicos-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="label r">O que fazemos</span>
+      <h2 id="servicos-title" class="r">Flores para os dias que contam.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+    </div>
+    <div class="grid reveal">
+      <article class="card r">
+        <span class="num">01</span>
+        <figure><img src="assets/foto-1.jpg" alt="Arranjo alto de rosas vermelhas com cravinas verdes e laço vermelho" width="1080" height="1080" loading="lazy"></figure>
+        <div class="body"><h3>Ramos e arranjos</h3><p>Para dizer parabéns, obrigado ou até sempre. Feitos no dia, com flor fresca.</p></div>
+      </article>
+      <article class="card r">
+        <span class="num">02</span>
+        <figure><img src="assets/foto-5.jpg" alt="Arranjo de Natal com pinho, eucalipto e bagas vermelhas num vaso" width="1080" height="1080" loading="lazy"></figure>
+        <div class="body"><h3>Decoração de casas</h3><p>Natal e outras épocas. Arranjos e árvores pensados para a sua casa.</p></div>
+      </article>
+      <article class="card r">
+        <span class="num">03</span>
+        <figure><img src="assets/foto-4.jpg" alt="Mesa posta para o Natal com guardanapos dourados, velas e pequenas árvores" width="1080" height="1080" loading="lazy"></figure>
+        <div class="body"><h3>Mesas e eventos</h3><p>Casamentos, batizados e jantares. Centros de mesa e flores para o dia inteiro.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section builder" id="pedido" aria-labelledby="pedido-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="label r">Encomendar</span>
+      <h2 id="pedido-title" class="r">Monte o seu pedido.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+      <p class="intro r">Escolha a ocasião, o estilo e a data. A mensagem fica pronta a enviar por WhatsApp, e o Joaquim responde com sugestões e preço.</p>
+    </div>
+    <div class="layout">
+      <form id="builder" class="reveal" onsubmit="return false">
+        <fieldset class="r">
+          <legend>1 · A ocasião</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="ocasiao" value="um aniversário"><span>Aniversário</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="uma ocasião de amor"><span>Amor</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="agradecer a alguém"><span>Agradecimento</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="condolências"><span>Condolências</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="a minha casa"><span>Casa</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="um evento"><span>Evento</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="r">
+          <legend>2 · O estilo</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="estilo" value="clássico"><span>Clássico</span></label>
+            <label class="chip"><input type="radio" name="estilo" value="natural, com muito verde"><span>Natural</span></label>
+            <label class="chip"><input type="radio" name="estilo" value="à sua escolha, surpreenda-me"><span>Surpreenda-me</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="r">
+          <legend>3 · Para quando</legend>
+          <label class="field"><span class="sr">Data</span><input type="date" id="data" name="data"></label>
+        </fieldset>
+      </form>
+      <div class="preview reveal" aria-live="polite">
+        <svg class="bouquet r" id="bouquet" viewBox="0 0 150 150" aria-hidden="true">
+          <path class="stem" d="M75 142 66 96M75 142 84 96M75 142V84"/>
+          <path class="leaf" d="M70 104c-16-4-28 4-34 16 14 3 27-2 34-16z"/>
+          <path class="leaf" d="M80 104c16-4 28 4 34 16-14 3-27-2-34-16z"/>
+          <path class="ribbon" d="M64 120c7 5 15 5 22 0M75 120l-9 16M75 120l9 16"/>
+          <g class="bloom" transform="translate(58 86)"><circle r="19"/><path d="M1-7c6 0 9 5 7 10-3 6-12 6-14 0-2-7 4-14 12-13M-4 2c3 4 9 4 11-1"/></g>
+          <g class="bloom green" transform="translate(93 84)"><circle r="17"/><path d="M-8-6l4 3M8-6l-4 3M0-10v5M-10 3l5-1M10 3l-5-1M0 10v-5"/></g>
+          <g class="bloom" transform="translate(76 60)"><circle r="21"/><path d="M1-8c7 0 10 6 8 11-3 7-13 7-16 0-2-8 4-15 13-14M-5 2c4 5 10 4 12-1"/></g>
+        </svg>
+        <p class="msg r" id="msg">Escolha a ocasião, o estilo e a data. A sua mensagem aparece aqui.</p>
+        <a class="btn btn-primary r" id="send" href="https://wa.me/351910270924" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <small class="r">Abre o WhatsApp com a mensagem escrita. Pode mudá-la antes de enviar.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="label r">Como funciona</span>
+      <h2 id="steps-title" class="r">Simples, do pedido à entrega.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+    </div>
+    <ol class="reveal">
+      <li class="r"><span class="n" aria-hidden="true">1</span><h3>Diga-nos a ocasião</h3><p>Por WhatsApp, por telefone ou ao balcão.</p></li>
+      <li class="r"><span class="n" aria-hidden="true">2</span><h3>Combinamos tudo</h3><p>Flores, cores e preço, à medida do que procura.</p></li>
+      <li class="r"><span class="n" aria-hidden="true">3</span><h3>Levante ou receba</h3><p>Levanta na loja ou combinamos a entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section works" id="trabalhos" aria-labelledby="trabalhos-title">
+  <div class="wrap layout">
+    <div class="head reveal">
+      <span class="label r">Trabalhos</span>
+      <h2 id="trabalhos-title" class="r">Cada espaço pede as suas flores.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+      <p class="intro r">Do balcão do atelier às casas dos clientes. Mais trabalhos no Instagram e no Facebook.</p>
+      <a class="btn btn-ghost r" href="https://www.instagram.com/joaquimcostaflowerboutique/" target="_blank" rel="noopener">Ver no Instagram</a>
+    </div>
+    <div class="gallery reveal">
+      <figure class="r"><img src="assets/foto-7.jpg" alt="Árvore de Natal iluminada com renas douradas numa sala" width="1080" height="1080" loading="lazy"><figcaption>Natal em casa</figcaption></figure>
+      <figure class="r"><img src="assets/foto-6.jpg" alt="Arranjo de inverno com eucalipto e bagas numa casa de banho escura" width="1080" height="1080" loading="lazy"><figcaption>Casa de banho</figcaption></figure>
+      <figure class="r"><img src="assets/foto-3.jpg" alt="Arranjo de inverno com bagas vermelhas numa cozinha clara" width="1080" height="1080" loading="lazy"><figcaption>Cozinha</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section quote" aria-labelledby="quote-title">
+  <div class="wrap reveal">
+    <span class="label r" id="quote-title">O que dizem os clientes</span>
+    <p class="big r">“Uma loja linda. Muito gosto, flores de ótima qualidade. O Sr. Joaquim, uma simpatia, delicado e com muito gosto.”</p>
+    <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+    <p class="who r">Cliente, em avaliação pública</p>
+    <p class="score r"><strong>4,5</strong><span class="stars" aria-hidden="true">★★★★★</span><span>57 avaliações no Google</span></p>
+  </div>
+</section>
+
+<section class="section faq" aria-labelledby="faq-title">
+  <div class="wrap layout">
+    <div class="head reveal">
+      <span class="label r">Perguntas</span>
+      <h2 id="faq-title" class="r">Antes de encomendar.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+    </div>
+    <div class="reveal">
+      <details class="r"><summary>Fazem entregas?<span class="plus" aria-hidden="true"></span></summary><p>Sim, no Porto, a combinar consoante a data e a morada. Também pode levantar na loja.</p></details>
+      <details class="r"><summary>Quanto custa um ramo?<span class="plus" aria-hidden="true"></span></summary><p>Depende das flores e do tamanho. Diga-nos o valor que quer gastar e fazemos o melhor com ele.</p></details>
+      <details class="r"><summary>Com quanta antecedência devo encomendar?<span class="plus" aria-hidden="true"></span></summary><p>Para um ramo, de preferência na véspera. Para casamentos e eventos, fale connosco com algumas semanas.</p></details>
+      <details class="r"><summary>Fazem coroas e flores para funerais?<span class="plus" aria-hidden="true"></span></summary><p>Sim. Fale connosco por telefone ou WhatsApp e tratamos de tudo com discrição.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section visit" id="visite" aria-labelledby="visite-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="label r">Visite-nos</span>
+      <h2 id="visite-title" class="r">O atelier, na Rua da Alegria.</h2>
+      <svg class="stroke r" viewBox="0 0 210 26" aria-hidden="true"><path pathLength="1" d="M2 20C50 13 110 8 168 7c14 0 28 1 38 3"/><circle class="dot" cx="205" cy="10" r="3"/></svg>
+    </div>
+    <div class="layout reveal">
+      <div class="photo r"><img src="assets/atelier.jpg" alt="Cravinas verdes, cravos e rosas no balcão do atelier" width="720" height="960" loading="lazy" style="object-position:50% 60%"></div>
+      <div class="info r">
+        <dl>
+          <div><dt>Morada</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Joaquim+Costa+Flower+Boutique+Rua+da+Alegria+1935+Porto" target="_blank" rel="noopener">Rua da Alegria 1935, 4200-205 Porto</a></dd></div>
+          <div><dt>Horário</dt><dd class="hours"><span>Seg. a sex.</span><span>9h30–13h · 14h–19h</span><span>Sábado</span><span>10h–14h</span><span>Domingo</span><span>Fechado</span></dd></div>
+          <div><dt>Contactos</dt><dd><a href="tel:+351910270924">910 270 924</a> · <a href="mailto:joaquimorapaz@gmail.com">joaquimorapaz@gmail.com</a></dd></div>
+          <div><dt>Redes</dt><dd><a href="https://www.instagram.com/joaquimcostaflowerboutique/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/people/Joaquim-Costa-Flower-Boutique/100063984737535/" target="_blank" rel="noopener">Facebook</a></dd></div>
+        </dl>
+        <a class="btn btn-primary js-wa" href="https://wa.me/351910270924" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+          Encomendar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Joaquim Costa Flower Boutique" width="1350" height="390" loading="lazy">
+    <nav aria-label="Rodapé">
+      <a href="#servicos">O que fazemos</a>
+      <a href="#pedido">Encomendar</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#visite">Visite-nos</a>
+    </nav>
+    <small>© <span id="ano">2026</span> Joaquim Costa Flower Boutique · Rua da Alegria 1935, Porto · Imagem do topo criada com IA. Fotos dos trabalhos: Joaquim Costa Flower Boutique.</small>
+  </div>
+</footer>
+
+<a class="float js-wa" id="float" href="https://wa.me/351910270924" target="_blank" rel="noopener" aria-label="Encomendar por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+(() => {
+  const WA = '351910270924';
+  const waLink = text => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+  const base = 'Olá! Vi o vosso site e gostava de encomendar flores.';
+  document.querySelectorAll('.js-wa').forEach(a => a.href = waLink(base));
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Navegação sólida e botão flutuante depois do topo
+  const nav = document.getElementById('nav');
+  const float = document.getElementById('float');
+  const hero = document.getElementById('topo');
+  new IntersectionObserver(([e]) => {
+    const past = !e.isIntersecting;
+    nav.classList.toggle('solid', past || scrollY > 40);
+    float.classList.toggle('show', past);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+  let solid = false;
+  addEventListener('scroll', () => {
+    const s = scrollY > 40;
+    if (s !== solid) { solid = s; if (s) nav.classList.add('solid'); else if (hero.getBoundingClientRect().bottom > 80) nav.classList.remove('solid'); }
+  }, { passive: true });
+
+  // Entradas ao fazer scroll (o topo não tem animação)
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      setTimeout(() => el.classList.add('done'), 1400);
+    });
+  }, { threshold: .18 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Pausar o fundo quando o separador está escondido
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+  // Monte o seu pedido
+  const form = document.getElementById('builder');
+  const msg = document.getElementById('msg');
+  const send = document.getElementById('send');
+  const blooms = [...document.querySelectorAll('.bloom')];
+  const bouquet = document.getElementById('bouquet');
+  const dateIn = document.getElementById('data');
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateIn.min = today.toISOString().slice(0, 10);
+  const fmt = v => {
+    if (!v) return '';
+    const [y, m, d] = v.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+  let last = '';
+  function update() {
+    const o = form.ocasiao.value, s = form.estilo.value, d = dateIn.value;
+    const parts = [o, s, d];
+    blooms.forEach((b, i) => b.classList.toggle('on', !!parts[i]));
+    bouquet.classList.toggle('full', parts.every(Boolean));
+    let text = 'Olá! Gostava de encomendar flores';
+    text += o ? (o === 'condolências' ? ' para condolências' : ' para ' + o) : '';
+    text += '.';
+    if (s) text += '\nEstilo: ' + s + '.';
+    if (d) text += '\nPara ' + fmt(d) + '.';
+    text += '\nPodem dar-me sugestões e preço?';
+    if (text === last) return;
+    last = text;
+    const any = parts.some(Boolean);
+    msg.textContent = any ? text : 'Escolha a ocasião, o estilo e a data. A sua mensagem aparece aqui.';
+    send.href = waLink(any ? text : base);
+  }
+  form.addEventListener('change', update);
+  dateIn.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>
